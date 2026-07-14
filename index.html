@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الرسمي | مصباح الفنان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Changa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- تضمين مكتبات Firebase السحابية الرسمية -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAopzkHPOC9AiCt0l5uFs04ScDV4o2y3N0",
+            authDomain: "mesbah2-e85b9.firebaseapp.com",
+            databaseURL: "https://mesbah2-e85b9-default-rtdb.firebaseio.com", // تأكد أن هذا الرابط مطابق تماماً للرابط في صفحة Data بـ Firebase
+            projectId: "mesbah2-e85b9",
+            storageBucket: "mesbah2-e85b9.firebasestorage.app",
+            messagingSenderId: "90804111045",
+            appId: "1:90804111045:web:662925ea4a012a5876d2ac",
+            measurementId: "G-FHKQE1WGDL"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getDatabase(app);
+            
+            window.db = db;
+            window.dbRef = ref;
+            window.dbSet = set;
+            window.dbUpdate = update;
+            window.dbOnValue = onValue;
+            console.log("تم تهيئة Firebase بنجاح!");
+        } catch (error) {
+            alert("خطأ أثناء الاتصال بـ Firebase: " + error.message);
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-image: linear-gradient(135deg, #0d0f14, #15181f);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --text-main: #ffffff;
+            --text-sub: rgba(255, 255, 255, 0.6);
+            --accent-color: #007aff;
+            --text-glow: none;
+            --font-family: 'Cairo', sans-serif;
+        }
+
+        /* الخطوط المضيئة */
+        .font-neon-red { --font-family: 'Changa', sans-serif; --text-glow: 0 0 10px #ff3b30, 0 0 20px #ff3b30; }
+        .font-neon-green { --font-family: 'Changa', sans-serif; --text-glow: 0 0 10px #34c759, 0 0 20px #34c759; }
+        .font-neon-blue { --font-family: 'Changa', sans-serif; --text-glow: 0 0 10px #007aff, 0 0 20px #007aff; }
+        .font-tajawal { --font-family: 'Tajawal', sans-serif; --text-glow: none; }
+
+        /* الثيمات */
+        .theme-1 { --bg-image: linear-gradient(135deg, #0f172a, #1e293b); --glass-bg: rgba(255,255,255,0.03); --accent-color: #38bdf8; }
+        .theme-2 { --bg-image: linear-gradient(135deg, #f1f5f9, #cbd5e1); --glass-bg: rgba(255,255,255,0.5); --glass-border: rgba(0,0,0,0.08); --text-main: #0f172a; --text-sub: #475569; --accent-color: #0ea5e9; }
+        .theme-3 { --bg-image: linear-gradient(135deg, #000000, #111111); --glass-bg: rgba(255,255,255,0.02); --accent-color: #ffffff; }
+        .theme-4 { --bg-image: linear-gradient(135deg, #1a052e, #0f021d); --glass-bg: rgba(168,85,247,0.05); --accent-color: #a855f7; }
+        .theme-5 { --bg-image: linear-gradient(135deg, #022c22, #064e3b); --glass-bg: rgba(52,211,153,0.05); --accent-color: #34d399; }
+        .theme-6 { --bg-image: linear-gradient(135deg, #450a0a, #7f1d1d); --glass-bg: rgba(f8,113,113,0.05); --accent-color: #f87171; }
+        .theme-7 { --bg-image: linear-gradient(135deg, #0f052e, #3b0764); --glass-bg: rgba(236,72,153,0.05); --accent-color: #ec4899; }
+        .theme-8 { --bg-image: linear-gradient(135deg, #7c2d12, #9a3412); --glass-bg: rgba(fb923c,0.05); --accent-color: #fb923c; }
+        .theme-9 { --bg-image: linear-gradient(135deg, #0c1a30, #050b14); --glass-bg: rgba(0,122,255,0.08); --accent-color: #29b6f6; }
+        .theme-10 { --bg-image: linear-gradient(135deg, #172554, #1e3a8a); --glass-bg: rgba(255,255,255,0.05); --accent-color: #60a5fa; }
+        .theme-11 { --bg-image: linear-gradient(135deg, #1e1b4b, #312e81); --glass-bg: rgba(129,140,248,0.06); --accent-color: #818cf8; }
+        .theme-12 { --bg-image: linear-gradient(135deg, #2e1065, #4c1d95); --glass-bg: rgba(192,132,252,0.06); --accent-color: #c084fc; }
+        .theme-13 { --bg-image: linear-gradient(135deg, #001f11, #000000); --glass-bg: rgba(0,255,128,0.03); --accent-color: #00ff80; }
+        .theme-14 { --bg-image: linear-gradient(135deg, #3f2b96, #a8c0ff); --glass-bg: rgba(255,255,255,0.08); --accent-color: #ffffff; }
+        .theme-15 { --bg-image: linear-gradient(135deg, #111827, #374151); --glass-bg: rgba(255,255,255,0.02); --accent-color: #f3f4f6; }
+        .theme-16 { --bg-image: linear-gradient(135deg, #1c1917, #44403c); --glass-bg: rgba(255,255,255,0.04); --accent-color: #e7e5e4; }
+        .theme-17 { --bg-image: linear-gradient(135deg, #581c87, #2e1065); --glass-bg: rgba(216,180,254,0.05); --accent-color: #d8b4fe; }
+        .theme-18 { --bg-image: linear-gradient(135deg, #881337, #4c0519); --glass-bg: rgba(fda4af,0.05); --accent-color: #fda4af; }
+        .theme-19 { --bg-image: linear-gradient(135deg, #06283d, #1363df); --glass-bg: rgba(255,255,255,0.07); --accent-color: #dff6ff; }
+        .theme-20 { --bg-image: linear-gradient(135deg, #141e30, #243b55); --glass-bg: rgba(255,255,255,0.04); --accent-color: #00c6ff; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-family); transition: all 0.25s ease-in-out; }
+        body { background: var(--bg-image); color: var(--text-main); min-height: 100vh; padding: 20px; display: flex; flex-direction: column; align-items: center; padding-top: 90px; }
+
+        .dev-toggle-btn { position: absolute; left: 20px; top: 20px; background: #007aff; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 10px 16px; border-radius: 12px; color: #fff; cursor: pointer; z-index: 100; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+        .grid-layout { width: 100%; max-width: 1250px; display: grid; grid-template-columns: 360px 1fr; gap: 25px; margin-top: 10px; }
+        .sidebar, .main-content { display: flex; flex-direction: column; gap: 20px; }
+
+        .section-card { 
+            background: var(--glass-bg); 
+            border: 1px solid var(--glass-border); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border-radius: 22px; 
+            padding: 22px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+            position: relative;
+        }
+        
+        .section-card h2 { font-size: 1.2rem; color: var(--accent-color); text-shadow: var(--text-glow); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+
+        .section-part { background: rgba(255,255,255,0.02); border: 1px dashed var(--glass-border); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+        .section-part h4 { color: var(--accent-color); margin-bottom: 5px; font-size: 14px; }
+        .section-part p { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+
+        .profile-card { text-align: center; padding: 30px 20px; }
+        .avatar-box { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent-color); margin: 0 auto 15px; overflow: hidden; box-shadow: 0 0 15px var(--accent-color); }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .about-text { font-size: 14.5px; line-height: 1.6; white-space: pre-line; }
+        .likes-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 20px; font-size: 12px; border: 1px solid var(--glass-border); }
+
+        .contact-btn { display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(255,255,255,0.03); margin-bottom: 10px; border-radius: 14px; text-decoration: none; color: var(--text-main); border: 1px solid var(--glass-border); font-size: 14px; font-weight: 600; position: relative; }
+        .contact-btn:hover { background: var(--accent-color); color: white; transform: translateY(-2px); }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+        .media-block { position: relative; height: 200px; border-radius: 18px; overflow: hidden; border: 2px solid var(--glass-border); background: #000; box-shadow: 0 8px 20px rgba(0,0,0,0.3); cursor: pointer; }
+        .media-block:hover { transform: scale(1.03); border-color: var(--accent-color); }
+        .media-block img, .media-block video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        .video-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: #fff; padding: 4px 8px; border-radius: 8px; font-size: 10px; pointer-events: none; display: flex; align-items: center; gap: 4px; }
+
+        .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
+        .game-card { display: flex; gap: 15px; background: rgba(0,0,0,0.15); padding: 15px; border-radius: 16px; border: 1px solid var(--glass-border); align-items: center; text-decoration: none; color: inherit; position: relative; }
+        .game-card:hover { border-color: var(--accent-color); transform: scale(1.02); }
+        .game-img { width: 75px; height: 75px; border-radius: 12px; object-fit: cover; }
+
+        .del-btn { position: absolute; top: 8px; left: 8px; background: #ff3b30; color: #fff; border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; display: none; justify-content: center; align-items: center; font-weight: bold; z-index: 80; }
+
+        .wa-textarea { width: 100%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--glass-border); color: var(--text-main); padding: 12px; border-radius: 14px; resize: none; margin-bottom: 12px; outline: none; }
+        .wa-btn { width: 100%; padding: 12px; background: #25d366; color: #fff; border: none; border-radius: 14px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+
+        .dev-panel { position: fixed; top: 0; right: -380px; width: 360px; height: 100vh; background: rgba(10, 15, 30, 0.98); backdrop-filter: blur(25px); border-left: 2px solid var(--accent-color); z-index: 199; padding: 30px 20px; overflow-y: auto; transition: right 0.4s cubic-bezier(0.1, 0.9, 0.2, 1); color: #fff; }
+        .dev-panel.active { right: 0; }
+        .panel-field { margin-bottom: 15px; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
+        .panel-field label { display: block; font-size: 12px; margin-bottom: 6px; color: #38bdf8; font-weight: 600; }
+        .panel-input, .panel-textarea { width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; outline: none; font-size: 13px; margin-bottom: 5px; }
+        
+        footer { margin-top: 40px; text-align: center; font-size: 13px; color: var(--text-sub); width: 100%; }
+
+        @media (max-width: 900px) {
+            .grid-layout { grid-template-columns: 1fr; }
+            body { padding: 15px; padding-top: 90px; }
+            .dev-toggle-btn { position: absolute; top: 15px; left: 15px; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="dev-toggle-btn" onclick="openDevPanel()"><i class="fas fa-user-cog"></i> لوحة المطور والتحكم</button>
+
+    <div class="dev-panel" id="devPanel">
+        <h3><i class="fas fa-sliders-h"></i> نظام التحكم الاحترافي السحابي</h3>
+        <hr style="opacity: 0.1; margin: 10px 0;">
+        
+        <div class="panel-field">
+            <label>🎨 اختر من بين 20 ثيم متكامل ومختلف:</label>
+            <select class="panel-input" id="themeSelect" onchange="setTheme(this.value)">
+                <option value="1">ثيم 1: سماء الليل الكلاسيكي</option>
+                <option value="2">ثيم 2: نهار زجاجي ناصع</option>
+                <option value="3">ثيم 3: أسود ملكي فخم غامق</option>
+                <option value="4">ثيم 4: النيون البنفسجي الغامض</option>
+                <option value="5">ثيم 5: الزمرد الأخضر الراقي</option>
+                <option value="6">ثيم 6: جهنم الأحمر الناري</option>
+                <option value="7">ثيم 7: سايبربانك وردي مستقبلي</option>
+                <option value="8">ثيم 8: لهب البرتقال المشتعل</option>
+                <option value="9">ثيم 9: أعماق المحيط الهادئ</option>
+                <option value="10">ثيم 10: الكهرباء الزرقاء المضيئة</option>
+                <option value="11">ثيم 11: كوكب الفضاء الخارجي</option>
+                <option value="12">ثيم 12: سحر الأنمي البنفسجي</option>
+                <option value="13">ثيم 13: ماتريكس الهكر الأخضر</option>
+                <option value="14">ثيم 14: باستيل هادئ متدرج</option>
+                <option value="15">ثيم 15: رمادي تيتانيوم صلب</option>
+                <option value="16">ثيم 16: صخور الجبال الطبيعية</option>
+                <option value="17">ثيم 17: ديسكو كوين المتوهج</option>
+                <option value="18">ثيم 18: نبيذي مخملي دافئ</option>
+                <option value="19">ثيم 19: شاطئ جليدي منعش</option>
+                <option value="20">ثيم 20: أندرويد نيون مستقبلي</option>
+            </select>
+        </div>
+
+        <div class="panel-field">
+            <label>✍️ اختر نوع الخط والتوهج (الخطوط المضيئة):</label>
+            <select class="panel-input" id="fontSelect" onchange="setFont(this.value)">
+                <option value="default">خط كايرو الإفتراضي</option>
+                <option value="tajawal">خط تجويد ناعم وعريض</option>
+                <option value="neon-red">🔴 خط النيون الأحمر المشع</option>
+                <option value="neon-green">🟢 خط النيون الأخضر المشع</option>
+                <option value="neon-blue">🔵 خط النيون الأزرق المشع</option>
+            </select>
+        </div>
+
+        <div class="panel-field" style="background: rgba(168, 85, 247, 0.15);">
+            <label>➕ إنشاء خانة/قسم مقسم لأجزاء في الرئيسية:</label>
+            <input type="text" id="newSectionTitle" class="panel-input" placeholder="عنوان الخانة (مثال: خبراتي)">
+            <label style="color:#fff;">الجزء الأول:</label>
+            <input type="text" id="part1Title" class="panel-input" placeholder="عنوان الجزء 1">
+            <textarea id="part1Text" class="panel-textarea" placeholder="محتوى أو تفاصيل الجزء 1"></textarea>
+            <label style="color:#fff;">الجزء الثاني (اختياري):</label>
+            <input type="text" id="part2Title" class="panel-input" placeholder="عنوان الجزء 2">
+            <textarea id="part2Text" class="panel-textarea" placeholder="محتوى أو تفاصيل الجزء 2"></textarea>
+            <button onclick="addNewCustomSection()" style="width:100%; padding:8px; background:#a855f7; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; margin-top:5px;">إنشاء الخانة المركبة فوراً</button>
+        </div>
+
+        <div class="panel-field" style="background: rgba(234, 179, 8, 0.15);">
+            <label>🔗 إدارة والتحكم في خانة اللينكات والروابط:</label>
+            <input type="text" id="linkName" class="panel-input" placeholder="اسم الرابط (مثال: حسابي على تيك توك)">
+            <input type="text" id="linkUrl" class="panel-input" placeholder="الرابط المباشر (https://...)">
+            <input type="color" id="linkColor" class="panel-input" value="#007aff" style="height:35px; padding:0; cursor:pointer;">
+            <button onclick="addNewCustomLink()" style="width:100%; padding:8px; background:#eab308; color:#000; border:none; border-radius:6px; cursor:pointer; font-weight:bold; margin-top:5px;">إضافة الرابط الجديد</button>
+        </div>
+
+        <div class="panel-field">
+            <label>👤 تعديل الاسم والنبذة:</label>
+            <input type="text" class="panel-input" id="nameInput" oninput="setName(this.value)">
+            <textarea class="panel-textarea" id="aboutInput" rows="2" oninput="setAbout(this.value)"></textarea>
+        </div>
+
+        <div class="panel-field">
+            <label>❤️ هواياتي (افصل بينها بـ فاصلة):</label>
+            <input type="text" class="panel-input" id="likesInput" oninput="setLikes(this.value)">
+        </div>
+
+        <div class="panel-field">
+            <label>🖼️ صورة البروفايل الشخصي:</label>
+            <input type="file" accept="image/*" onchange="uploadProfile(event)">
+        </div>
+
+        <div class="panel-field">
+            <label>🎮 إضافة لعبة جديدة:</label>
+            <input type="text" id="gameTitle" class="panel-input" placeholder="اسم اللعبة">
+            <input type="text" id="gameDesc" class="panel-input" placeholder="وصف اللعبة">
+            <input type="text" id="gameLink" class="panel-input" placeholder="رابط تشغيل اللعبة">
+            <input type="file" accept="image/*" id="gameImgFile">
+            <button onclick="addNewGame()" style="width:100%; padding:8px; background:#007aff; color:white; border:none; margin-top:8px; border-radius:5px; cursor:pointer; font-weight:bold;">➕ إضافة اللعبة</button>
+        </div>
+
+        <div class="panel-field">
+            <label>🖼️ ارفع صور أو فيديوهات لمعرض اللمس بالصوت:</label>
+            <input type="file" accept="image/*,video/*" onchange="uploadToGallery(event)">
+        </div>
+
+        <button onclick="closeDevPanel()" style="width:100%; padding:12px; background:#22c55e; border:none; color:white; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;">💾 حفظ وإغلاق</button>
+        <button onclick="clearCloudData()" style="width:100%; padding:8px; background:#ff3b30; border:none; color:white; border-radius:8px; margin-top:5px; cursor:pointer;">⚠️ مسح وتنظيف الموقع سحابياً</button>
+    </div>
+
+    <div class="grid-layout">
+        <div class="sidebar">
+            <div class="section-card profile-card">
+                <div class="avatar-box">
+                    <img id="userAvatar" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500" alt="Avatar">
+                </div>
+                <h1 id="userName">مصباح الفنان</h1>
+                <p style="color: var(--text-sub); font-size:12px; margin-top:5px;"><i class="fas fa-check-circle" style="color:var(--accent-color)"></i> الحساب الموثق والمطور الرسمي</p>
+            </div>
+
+            <div class="section-card">
+                <h2><i class="fas fa-user-tie"></i> نبذة عني وبحب إيه</h2>
+                <p class="about-text" id="aboutView">مرحباً بك في موقعي الشخصي الرسمي.</p>
+                <div class="likes-tags" id="likesView"></div>
+            </div>
+
+            <div class="section-card">
+                <h2><i class="fas fa-link"></i> حساباتي والروابط الرسمية</h2>
+                <div id="linksContainer">
+                    <a href="https://www.facebook.com/share/19Db9rpM2U/" target="_blank" class="contact-btn" id="fixed-fb"><i class="fab fa-facebook" style="color: #1877f2; font-size: 18px;"></i> فيسبوك الحساب الرسمي</a>
+                    <a href="https://www.instagram.com/msbhmsbhwlyd?igsh=Z2IyMzhhMmNtM3pt" target="_blank" class="contact-btn" id="fixed-ig"><i class="fab fa-instagram" style="color: #e1306c; font-size: 18px;"></i> انستجرام الحساب الرسمي</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2><i class="fas fa-address-book"></i> أرقام الهواتف الفورية</h2>
+                <a href="tel:01040428382" class="contact-btn"><i class="fas fa-phone" style="color:#22c55e"></i> 01040428382</a>
+                <a href="tel:01105588499" class="contact-btn"><i class="fas fa-phone"></i> 01105588499</a>
+                <a href="tel:01105588229" class="contact-btn"><i class="fas fa-phone"></i> 01105588229</a>
+            </div>
+        </div>
+
+        <div class="main-content" id="mainContentArea">
+            <div class="section-card">
+                <h2><i class="fas fa-gamepad"></i> الألعاب والمشاريع الحقيقية المنشورة</h2>
+                <div class="game-grid" id="gameWrapper"></div>
+            </div>
+
+            <div class="section-card">
+                <h2><i class="fas fa-images"></i> معرض اللحظات الذكي 🔊</h2>
+                <div class="gallery-grid" id="galleryWrapper"></div>
+            </div>
+
+            <div id="customSectionsWrapper" style="display:contents;"></div>
+
+            <div class="section-card">
+                <h2><i class="fab fa-whatsapp" style="color:#25d366"></i> راسلني مباشرة على الواتساب</h2>
+                <textarea class="wa-textarea" id="waMsg" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+                <button class="wa-btn" onclick="sendWhatsapp()"><i class="fab fa-whatsapp"></i> إرسال فوري للمحادثة</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>كل الحقوق محفوظة © 2026 | تطوير المطور المبدع <strong>مصباح الفنان</strong></p>
+    </footer>
+
+    <script>
+        let isDevMode = false;
+        let siteDataLocal = { theme: "1", font: "default", name: "مصباح الفنان", about: "مرحباً بك في موقعي الشخصي الرسمي.", likes: "", avatar: "", links: [], sections: [], gallery: [], games: [] };
+
+        function openDevPanel() {
+            const panel = document.getElementById('devPanel');
+            if (!isDevMode) {
+                const p = prompt("من فضلك أدخل كلمة مرور المطور لتفعيل الصلاحيات الكاملة:");
+                if (p === "AZ##01040428382##az") {
+                    isDevMode = true;
+                    panel.classList.add('active');
+                    toggleDeleteButtons(true);
+                } else { alert("خطأ في كلمة المرور!"); }
+            } else { panel.classList.toggle('active'); }
+        }
+
+        function closeDevPanel() { 
+            document.getElementById('devPanel').classList.remove('active'); 
+            toggleDeleteButtons(false);
+        }
+        
+        function toggleDeleteButtons(show) { document.querySelectorAll('.del-btn').forEach(b => b.style.display = show ? 'flex' : 'none'); }
+
+        function sendWhatsapp() {
+            const t = document.getElementById('waMsg').value;
+            if(!t.trim()) return alert("اكتب رسالة أولاً");
+            window.open(`https://wa.me/01040428382?text=${encodeURIComponent(t)}`, '_blank');
+        }
+
+        // كاشف الأخطاء الذكي عند الحفظ السحابي
+        function saveToCloud() {
+            if (window.db && window.dbSet && window.dbRef) {
+                window.dbSet(window.dbRef(window.db, 'siteSettings'), siteDataLocal)
+                .then(() => {
+                    console.log("تم الحفظ السحابي بنجاح!");
+                })
+                .catch((error) => {
+                    alert("⚠️ فشل الحفظ في السيرفر! السبب:\n" + error.message + "\n\n(تأكد من مطابقة رابط السيرفر وقواعد الأمان)");
+                });
+            } else {
+                alert("⚠️ لم يتم تحميل مكتبات السحاب بعد! انتظر ثانيتين وأعد المحاولة.");
+            }
+        }
+
+        function setTheme(t) { 
+            document.body.className = document.body.className.replace(/\btheme-\S+/g, ''); 
+            document.body.classList.add('theme-'+t); 
+            siteDataLocal.theme = t;
+            saveToCloud();
+        }
+        
+        function setFont(f) { 
+            document.body.className = document.body.className.replace(/\bfont-\S+/g, ''); 
+            if(f!=='default') document.body.classList.add('font-'+f); 
+            siteDataLocal.font = f;
+            saveToCloud();
+        }
+        
+        function setName(n) { 
+            document.getElementById('userName').innerText = n; 
+            siteDataLocal.name = n;
+            saveToCloud();
+        }
+        
+        function setAbout(a) { 
+            document.getElementById('aboutView').innerText = a; 
+            siteDataLocal.about = a;
+            saveToCloud();
+        }
+        
+        function setLikes(l) {
+            siteDataLocal.likes = l;
+            saveToCloud();
+            const wrapper = document.getElementById('likesView'); wrapper.innerHTML = '';
+            if(l.trim()){
+                l.split(',').forEach(item => {
+                    if(item.trim()){
+                        const span = document.createElement('span'); span.className = 'tag'; span.innerText = item.trim();
+                        wrapper.appendChild(span);
+                    }
+                });
+            }
+        }
+
+        function addNewCustomLink() {
+            const name = document.getElementById('linkName').value;
+            const url = document.getElementById('linkUrl').value;
+            const color = document.getElementById('linkColor').value;
+            if(!name || !url) return alert("اكتب اسم الرابط واللينك بتاعه!");
+            const id = 'link-' + Date.now();
+            
+            if(!siteDataLocal.links) siteDataLocal.links = [];
+            siteDataLocal.links.push({id, name, url, color});
+            saveToCloud();
+            
+            document.getElementById('linkName').value = ''; document.getElementById('linkUrl').value = '';
+        }
+
+        function renderCustomLink(id, name, url, color) {
+            if(document.getElementById(id)) return;
+            const container = document.getElementById('linksContainer');
+            const linkTag = document.createElement('a'); linkTag.href = url; linkTag.target = "_blank"; linkTag.className = "contact-btn"; linkTag.id = id;
+            linkTag.style.borderRight = `4px solid ${color}`;
+            linkTag.innerHTML = `
+                <button class="del-btn" style="top:5px; left:5px;" onclick="removeCustomLink('${id}', event)">×</button>
+                <i class="fas fa-globe" style="color:${color}; font-size:16px;"></i> ${name}
+            `;
+            container.appendChild(linkTag);
+            if(isDevMode) toggleDeleteButtons(true);
+        }
+
+        function removeCustomLink(id, e) {
+            e.preventDefault(); if(confirm("هل تود مسح هذا الرابط؟")) {
+                document.getElementById(id).remove();
+                siteDataLocal.links = siteDataLocal.links.filter(l => l.id !== id);
+                saveToCloud();
+            }
+        }
+
+        function addNewCustomSection() {
+            const title = document.getElementById('newSectionTitle').value;
+            const p1T = document.getElementById('part1Title').value;
+            const p1Txt = document.getElementById('part1Text').value;
+            const p2T = document.getElementById('part2Title').value;
+            const p2Txt = document.getElementById('part2Text').value;
+
+            if(!title || !p1T || !p1Txt) return alert("برجاء إدخال عنوان القسم والجزء الأول على الأقل!");
+            const id = 'sec-' + Date.now();
+            const parts = [{title: p1T, text: p1Txt}];
+            if(p2T && p2Txt) { parts.push({title: p2T, text: p2Txt}); }
+
+            if(!siteDataLocal.sections) siteDataLocal.sections = [];
+            siteDataLocal.sections.push({id, title, parts});
+            saveToCloud();
+            
+            document.getElementById('newSectionTitle').value = '';
+            document.getElementById('part1Title').value = ''; document.getElementById('part1Text').value = '';
+            document.getElementById('part2Title').value = ''; document.getElementById('part2Text').value = '';
+        }
+
+        function renderCustomSection(id, title, parts) {
+            if(document.getElementById(id)) return;
+            const wrap = document.getElementById('customSectionsWrapper');
+            const card = document.createElement('div'); card.className = "section-card"; card.id = id;
+            let partsHTML = '';
+            parts.forEach(p => {
+                partsHTML += `<div class="section-part"><h4>📌 ${p.title}</h4><p>${p.text}</p></div>`;
+            });
+            card.innerHTML = `
+                <button class="del-btn" style="display:flex;" onclick="removeCustomSection('${id}')">×</button>
+                <h2><i class="fas fa-folder-plus"></i> ${title}</h2>
+                ${partsHTML}
+            `;
+            wrap.appendChild(card);
+            if(isDevMode) toggleDeleteButtons(true);
+        }
+
+        function removeCustomSection(id) {
+            if(confirm("هل تريد إزالة هذا القسم بالكامل؟")) {
+                document.getElementById(id).remove();
+                siteDataLocal.sections = siteDataLocal.sections.filter(s => s.id !== id);
+                saveToCloud();
+            }
+        }
+
+        function uploadProfile(e) {
+            const f = e.target.files[0];
+            if(f) {
+                const r = new FileReader(); r.onload = (ev) => { 
+                    document.getElementById('userAvatar').src = ev.target.result; 
+                    siteDataLocal.avatar = ev.target.result;
+                    saveToCloud();
+                };
+                r.readAsDataURL(f);
+            }
+        }
+
+        function uploadToGallery(e) {
+            const f = e.target.files[0];
+            if(f) {
+                // لتجنب مشاكل امتلاء مساحة قاعدة البيانات المجانية، يفضل رفع ملفات صغيرة
+                if (f.size > 1.5 * 1024 * 1024) {
+                     return alert("حجم الملف كبير جداً! برجاء اختيار ملف أصغر من 1.5 ميجابايت ليتم حفظه بنجاح.");
+                }
+                const type = f.type.startsWith('video') ? 'video' : 'img';
+                const r = new FileReader();
+                r.onload = (ev) => {
+                    const id = 'media-' + Date.now();
+                    if(!siteDataLocal.gallery) siteDataLocal.gallery = [];
+                    siteDataLocal.gallery.push({id, src: ev.target.result, type});
+                    saveToCloud();
+                };
+                r.readAsDataURL(f);
+            }
+        }
+
+        function renderMedia(id, src, type) {
+            if(document.getElementById(id)) return;
+            const wrap = document.getElementById('galleryWrapper');
+            const block = document.createElement('div'); block.className = 'media-block'; block.id = id;
+            block.innerHTML = `<button class="del-btn" onclick="removeMedia('${id}')"> </button>`;
+            
+            if(type === 'img') { 
+                block.innerHTML += `<img src="${src}">`; 
+            } else { 
+                block.innerHTML += `
+                    <video src="${src}" loop muted playsinline></video>
+                    <div class="video-hint"><i class="fas fa-volume-up"></i> تشغيل ذكي</div>
+                `;
+                const vid = block.querySelector('video');
+                
+                const startVideo = () => {
+                    document.querySelectorAll('video').forEach(allVids => {
+                        if(allVids !== vid) { allVids.pause(); allVids.muted = true; }
+                    });
+                    vid.muted = false;
+                    vid.play().catch(err => console.log("تحتاج لتفاعل أولاً"));
+                };
+
+                const stopVideo = () => { vid.pause(); vid.muted = true; };
+
+                block.addEventListener('mouseenter', startVideo);
+                block.addEventListener('mouseleave', stopVideo);
+                block.addEventListener('touchstart', (e) => { e.preventDefault(); startVideo(); });
+                block.addEventListener('touchend', stopVideo);
+            }
+            wrap.insertBefore(block, wrap.firstChild);
+            if(isDevMode) toggleDeleteButtons(true);
+        }
+
+        function removeMedia(id) {
+            if(confirm("هل تود حذف هذه الميديا؟")) {
+                document.getElementById(id).remove();
+                siteDataLocal.gallery = siteDataLocal.gallery.filter(i => i.id !== id);
+                saveToCloud();
+            }
+        }
+
+        function addNewGame() {
+            const title = document.getElementById('gameTitle').value;
+            const desc = document.getElementById('gameDesc').value;
+            const link = document.getElementById('gameLink').value;
+            const fileInput = document.getElementById('gameImgFile').files[0];
+            if(!title || !link) return alert("برجاء كتابة بيانات اللعبة الأساسية!");
+
+            if(fileInput) {
+                if (fileInput.size > 1 * 1024 * 1024) {
+                    return alert("صورة اللعبة كبيرة! اختر صورة أصغر من 1 ميجا.");
+                }
+                const r = new FileReader(); r.onload = (ev) => { saveGameData(title, desc, link, ev.target.result); }; r.readAsDataURL(fileInput);
+            } else {
+                saveGameData(title, desc, link, 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=200');
+            }
+        }
+
+        function saveGameData(title, desc, link, imgData) {
+            const id = 'game-' + Date.now();
+            if(!siteDataLocal.games) siteDataLocal.games = [];
+            siteDataLocal.games.push({id, title, desc, link, img: imgData});
+            saveToCloud();
+            document.getElementById('gameTitle').value = ''; document.getElementById('gameDesc').value = '';
+            document.getElementById('gameLink').value = ''; document.getElementById('gameImgFile').value = '';
+        }
+
+        function renderGame(id, title, desc, link, img) {
+            if(document.getElementById(id)) return;
+            const wrap = document.getElementById('gameWrapper');
+            const card = document.createElement('div'); card.className = 'game-card'; card.id = id;
+            card.innerHTML = `
+                <button class="del-btn" onclick="removeGame('${id}', event)">×</button>
+                <img class="game-img" src="${img}">
+                <div class="game-info">
+                    <h4>${title}</h4>
+                    <p>${desc || 'لا يوجد وصف متاح'}</p>
+                    <a href="${link}" target="_blank" style="font-size:12px; color:var(--accent-color); text-decoration:underline;">تشغيل اللعبة 🎮</a>
+                </div>
+            `;
+            wrap.insertBefore(card, wrap.firstChild);
+            if(isDevMode) toggleDeleteButtons(true);
+        }
+
+        function removeGame(id, e) {
+            e.preventDefault(); if(confirm("هل تريد حذف هذه اللعبة؟")) {
+                document.getElementById(id).remove();
+                siteDataLocal.games = siteDataLocal.games.filter(g => g.id !== id);
+                saveToCloud();
+            }
+        }
+
+        function clearCloudData() {
+            if(confirm('هل تريد مسح كل البيانات وتصفير الموقع سحابياً؟')){
+                window.dbSet(window.dbRef(window.db, 'siteSettings'), null)
+                .then(() => {
+                    alert("تم تصفير الموقع سحابياً بنجاح!");
+                    location.reload();
+                })
+                .catch((err) => alert("خطأ أثناء المسح: " + err.message));
+            }
+        }
+
+        function initFirebaseSync() {
+            if (window.dbOnValue && window.dbRef && window.db) {
+                window.dbOnValue(window.dbRef(window.db, 'siteSettings'), (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        siteDataLocal = data;
+                        if (data.theme) { 
+                            document.body.className = document.body.className.replace(/\btheme-\S+/g, ''); 
+                            document.body.classList.add('theme-'+data.theme); 
+                            document.getElementById('themeSelect').value = data.theme; 
+                        }
+                        if (data.font) { 
+                            document.body.className = document.body.className.replace(/\bfont-\S+/g, ''); 
+                            if(data.font !=='default') document.body.classList.add('font-'+data.font); 
+                            document.getElementById('fontSelect').value = data.font; 
+                        }
+                        if (data.name) { document.getElementById('userName').innerText = data.name; document.getElementById('nameInput').value = data.name; }
+                        if (data.about) { document.getElementById('aboutView').innerText = data.about; document.getElementById('aboutInput').value = data.about; }
+                        if (data.likes) {
+                            document.getElementById('likesInput').value = data.likes;
+                            const wrapper = document.getElementById('likesView'); wrapper.innerHTML = '';
+                            data.likes.split(',').forEach(item => {
+                                if(item.trim()){
+                                    const span = document.createElement('span'); span.className = 'tag'; span.innerText = item.trim();
+                                    wrapper.appendChild(span);
+                                }
+                            });
+                        }
+                        if (data.avatar) { document.getElementById('userAvatar').src = data.avatar; }
+                        
+                        // مسح القوائم القديمة قبل التحديث لمنع التكرار
+                        document.querySelectorAll('.contact-btn[id^="link-"]').forEach(el => el.remove());
+                        document.querySelectorAll('.section-card[id^="sec-"]').forEach(el => el.remove());
+                        document.getElementById('galleryWrapper').innerHTML = '';
+                        document.getElementById('gameWrapper').innerHTML = '';
+
+                        if (data.links) { data.links.forEach(l => renderCustomLink(l.id, l.name, l.url, l.color)); }
+                        if (data.sections) { data.sections.forEach(s => renderCustomSection(s.id, s.title, s.parts)); }
+                        if (data.gallery) { data.gallery.forEach(item => renderMedia(item.id, item.src, item.type)); }
+                        if (data.games) { data.games.forEach(game => renderGame(game.id, game.title, game.desc, game.link, game.img)); }
+                    }
+                }, (error) => {
+                    alert("🚨 حدث خطأ أثناء مزامنة البيانات من السيرفر: \n" + error.message);
+                });
+            } else {
+                setTimeout(initFirebaseSync, 250); 
+            }
+        }
+
+        window.onload = () => {
+            initFirebaseSync();
+        }
+    </script>
+</body>
+</html>
